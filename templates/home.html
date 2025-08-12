@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>Telegram Bot Tutor</h1>
+<p>Your XP: {{ progress.xp }}</p>
+
+<h2>Lessons</h2>
+<ul>
+    {% for id, lesson in lessons.items() %}
+    <li>
+        <a href="{{ url_for('lesson', lesson_id=id) }}">{{ lesson.title }}</a>
+        {% if id in progress.completed_lessons %}
+            - <strong>Completed</strong>
+        {% else %}
+            - <form action="{{ url_for('complete_lesson', lesson_id=id) }}" method="post" style="display:inline;">
+                <button type="submit">Mark Complete</button>
+              </form>
+        {% endif %}
+        - <a href="{{ url_for('quiz', lesson_id=id) }}">Quiz</a>
+    </li>
+    {% endfor %}
+</ul>
+{% endblock %}

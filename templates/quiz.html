@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>Quiz for Lesson {{ lesson_id }}</h2>
+<form method="post">
+    {% for i, q in enumerate(questions) %}
+        <p><strong>{{ q.question }}</strong></p>
+        {% for choice in q.choices %}
+            <label>
+                <input type="radio" name="question-{{ i }}" value="{{ choice }}" required> {{ choice }}
+            </label><br>
+        {% endfor %}
+    {% endfor %}
+    <button type="submit">Submit Quiz</button>
+</form>
+<a href="{{ url_for('home') }}">Back to lessons</a>
+{% endblock %}

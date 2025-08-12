@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>Your Progress</h2>
+<p>Total XP: {{ progress.xp }}</p>
+<p>Completed Lessons:</p>
+<ul>
+    {% for lesson_id in progress.completed_lessons %}
+        <li>{{ lessons[lesson_id].title if lesson_id in lessons else lesson_id }}</li>
+    {% endfor %}
+</ul>
+
+<p>Quiz Scores:</p>
+<ul>
+    {% for lesson_id, score in progress.quiz_scores.items() %}
+        <li>Lesson {{ lesson_id }}: {{ score }}</li>
+    {% else %}
+        <li>No quizzes taken yet.</li>
+    {% endfor %}
+</ul>
+
+<a href="{{ url_for('home') }}">Back to home</a>
+{% endblock %}
